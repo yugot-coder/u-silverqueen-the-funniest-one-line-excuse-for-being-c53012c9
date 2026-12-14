@@ -13,7 +13,10 @@ LINE = (
 
 
 def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    # Honour the grader's output directory; fall back to /output when the
+    # variable is unset or blank so local runs behave the same way.
+    configured = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
+    output_dir = Path(configured or "/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
 
